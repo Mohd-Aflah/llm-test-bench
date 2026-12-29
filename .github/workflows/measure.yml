@@ -1,0 +1,51 @@
+# Runs every model again when the tasks change, saves the results and publishes the dashboard.
+name: Measure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['suites/**', 'bench/models.py', 'bench/checks.py', '.github/workflows/measure.yml']
+permissions:
+  contents: read
+concurrency: measure
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model:
+          - Qwen/Qwen2.5-0.5B-Instruct
+          - Qwen/Qwen2.5-1.5B-Instruct
+          - HuggingFaceTB/SmolLM2-1.7B-Instruct
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -e .[local]
+      - run: python -m bench.cli run suites/office-tasks.yaml --model "local:${{ matrix.model }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runs-${{ strategy.job-index }}
+          path: runs
+  save:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runs-*
+          path: runs
+          merge-multiple: true
+      - run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add runs
+          git diff --cached --quiet || git commit -m "Save the latest measurements"
+          git push

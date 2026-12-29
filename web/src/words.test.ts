@@ -1,0 +1,29 @@
+import { expect, test } from 'vitest';
+import type { Comparison, Run } from './types';
+import { cost, modelName, ranked, verdict } from './words';
+
+const run = (name: string, passed: number, price: number | null = 0, model = 'local:Qwen/Qwen2.5-0.5B') =>
+  ({ name, model, prompt: 'short', summary: { passed, cost: price } }) as unknown as Run;
+const change = (fixed: number, broken: number, result: Comparison['verdict']) =>
+  ({
+    fixed: Array(fixed).fill('x'),
+    broken: Array(broken).fill('x'),
+    chance_of_luck: 1,
+    verdict: result,
+  }) as Comparison;
+
+test('names and costs are readable', () => {
+  expect(modelName(run('a', 1))).toBe('Qwen2.5-0.5B');
+  expect(cost(run('a', 1))).toBe('Free, runs locally');
+  expect(cost(run('a', 1, null))).toBe('Unknown');
+  expect(cost(run('a', 1, 0.01234, 'claude:claude-opus-5-6'))).toBe('$0.0123');
+});
+
+test('a small gap is never called a win', () => {
+  expect(verdict(change(3, 1, 'no clear difference'), run('a', 1), run('b', 3))).toMatch(/^No clear difference/);
+  expect(verdict(change(12, 1, 'better'), run('a', 1), run('b', 12))).toContain('is better than');
+});
+
+test('runs are ordered by how many they got right', () => {
+  expect(ranked([run('a', 3), run('b', 9), run('c', 5)]).map((r) => r.name)).toEqual(['b', 'c', 'a']);
+});

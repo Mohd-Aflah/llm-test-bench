@@ -1,0 +1,38 @@
+name: Publish dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', 'runs/**', 'bench/**', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: [Measure]
+    types: [completed]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -e . && python -m bench.cli export web/public/report.json
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: site
+        uses: actions/deploy-pages@v4
