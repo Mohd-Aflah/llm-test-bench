@@ -4,7 +4,7 @@ Which language model and prompt should you use? This gives each one the same 40 
 
 ![LLM Test Bench screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/llm-test-bench/
+**Live demo:** https://testbench.aflah.xyz/
 
 ## Features
 
@@ -17,7 +17,7 @@ Which language model and prompt should you use? This gives each one the same 40 
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/llm-test-bench/) shows the saved results.
+The [live demo](https://testbench.aflah.xyz/) shows the saved results.
 
 To test models yourself, you need Python 3.11 or newer:
 
