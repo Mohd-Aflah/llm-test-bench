@@ -9,7 +9,8 @@ const source = import.meta.env.VITE_PUBLISHED ? './report.json' : './api/report'
 
 async function getReport(): Promise<Report> {
   const response = await fetch(source);
-  if (!response.ok) throw new Error('The results could not be loaded. Start the server with "bench serve", then reload.');
+  if (!response.ok)
+    throw new Error('The results could not be loaded. Start the server with "bench serve", then reload.');
   return response.json();
 }
 
