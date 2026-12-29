@@ -1,6 +1,6 @@
 # Everyday office tasks. All names and messages are invented.
 name: Office tasks
-max_tokens: 160
+max_tokens: 400
 prompts:
   short: Do what the user asks.
   detailed: |
@@ -11,7 +11,7 @@ prompts:
     If the text does not contain the answer, reply exactly: Not stated.
 cases:
   # Pulling facts out of messages
-  - {id: extract-order, group: Extract facts, input: "Return JSON with the fields order and city. Message: Hi, order 48213 has still not reached me in Kochi.", check: {json_fields: {order: 48213, city: Kochi}}}
+  - {id: extract-order, group: Extract facts, input: "Return JSON with the fields order (a number) and city (text). Message: Hi, order 48213 has still not reached me in Kochi.", check: {json_fields: {order: 48213, city: Kochi}}}
   - {id: extract-invoice, group: Extract facts, input: "Return JSON with the fields supplier (text) and total (a number without commas). Invoice from Meera Traders. Subtotal 12,000. Tax 2,160. Total due 14,160.", check: {json_fields: {supplier: Meera Traders, total: 14160}}}
   - {id: extract-date, group: Extract facts, input: "Return JSON with the field date, written as YYYY-MM-DD. Message: Let us meet on 7 March 2026 at the Thrissur office.", check: {json_fields: {date: "2026-03-07"}}}
   - {id: extract-null, group: Extract facts, input: "Return JSON with the fields name and phone. Use null for anything missing. Message: This is Farhan, please call me back.", check: {json_fields: {name: Farhan, phone: null}}}
@@ -35,16 +35,16 @@ cases:
   - {id: sort-question, group: Sort messages, input: "Choose one: question, complaint, praise. Message: What time does the Kozhikode branch close on Saturdays?", check: {equals: question}}
 
   # Sums
-  - {id: sum-add, group: Do sums, input: "Three invoices are 1,250, 980 and 2,070 rupees. What is the total?", check: {number: 4300}}
-  - {id: sum-discount, group: Do sums, input: "A desk costs 8,000 rupees. What does it cost after a 15 percent discount?", check: {number: 6800}}
-  - {id: sum-split, group: Do sums, input: "A bill of 3,600 rupees is shared equally by 8 people. How much does each pay?", check: {number: 450}}
-  - {id: sum-tax, group: Do sums, input: "An item costs 2,500 rupees before 18 percent tax. What is the price with tax?", check: {number: 2950}}
-  - {id: sum-hours, group: Do sums, input: "A shift starts at 9:30 and ends at 17:00 with a 30 minute break. How many hours are worked?", check: {number: 7}}
-  - {id: sum-stock, group: Do sums, input: "A shop has 140 boxes, sells 65 and then receives 30. How many boxes does it have?", check: {number: 105}}
-  - {id: sum-growth, group: Do sums, input: "Sales rose from 400 to 500 units. What is the increase in percent?", check: {number: 25}}
-  - {id: sum-extra, group: Do sums, input: "Asha is 34 and buys 6 notebooks at 45 rupees each. What does she pay in rupees?", check: {number: 270}}
-  - {id: sum-days, group: Do sums, input: "A project needs 60 hours of work. Two people each work 6 hours a day on it. How many days does it take?", check: {number: 5}}
-  - {id: sum-change, group: Do sums, input: "Someone buys goods for 365 rupees and pays with a 500 rupee note. How much change do they get in rupees?", check: {number: 135}}
+  - {id: sum-add, group: Do sums, input: "Three invoices are 1,250, 980 and 2,070 rupees. What is the total? End your reply with the answer as a number.", check: {number: 4300}}
+  - {id: sum-discount, group: Do sums, input: "A desk costs 8,000 rupees. What does it cost after a 15 percent discount? End your reply with the answer as a number.", check: {number: 6800}}
+  - {id: sum-split, group: Do sums, input: "A bill of 3,600 rupees is shared equally by 8 people. How much does each pay? End your reply with the answer as a number.", check: {number: 450}}
+  - {id: sum-tax, group: Do sums, input: "An item costs 2,500 rupees before 18 percent tax. What is the price with tax? End your reply with the answer as a number.", check: {number: 2950}}
+  - {id: sum-hours, group: Do sums, input: "A shift starts at 9:30 and ends at 17:00 with a 30 minute break. How many hours are worked? End your reply with the answer as a number.", check: {number: 7}}
+  - {id: sum-stock, group: Do sums, input: "A shop has 140 boxes, sells 65 and then receives 30. How many boxes does it have? End your reply with the answer as a number.", check: {number: 105}}
+  - {id: sum-growth, group: Do sums, input: "Sales rose from 400 to 500 units. What is the increase in percent? End your reply with the answer as a number.", check: {number: 25}}
+  - {id: sum-extra, group: Do sums, input: "Asha is 34 and buys 6 notebooks at 45 rupees each. What does she pay in rupees? End your reply with the answer as a number.", check: {number: 270}}
+  - {id: sum-days, group: Do sums, input: "A project needs 60 hours of work. Two people each work 6 hours a day on it. How many days does it take? End your reply with the answer as a number.", check: {number: 5}}
+  - {id: sum-change, group: Do sums, input: "Someone buys goods for 365 rupees and pays with a 500 rupee note. How much change do they get in rupees? End your reply with the answer as a number.", check: {number: 135}}
 
   # Following limits, and admitting when something is missing
   - {id: rule-words, group: Follow rules, input: "In at most 12 words, tell customers the shop is closed on Friday.", check: {max_words: 12, contains: Friday}}

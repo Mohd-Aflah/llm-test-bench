@@ -4,13 +4,13 @@ import { Sheet, type Mark } from './Sheet';
 import type { Report } from './types';
 import { cost, percent, ranked, runName } from './words';
 
-/** The local server answers first. A published copy has no server and uses the exported file. */
+/** A published copy has no server, so it reads the file that was exported when it was built. */
+const source = import.meta.env.VITE_PUBLISHED ? './report.json' : './api/report';
+
 async function getReport(): Promise<Report> {
-  for (const url of ['./api/report', './report.json']) {
-    const response = await fetch(url).catch(() => null);
-    if (response?.ok && response.headers.get('content-type')?.includes('json')) return response.json();
-  }
-  throw new Error('No results found. Run "bench run suites/office-tasks.yaml --model local:NAME" first.');
+  const response = await fetch(source);
+  if (!response.ok) throw new Error('The results could not be loaded. Start the server with "bench serve", then reload.');
+  return response.json();
 }
 
 export function App() {
