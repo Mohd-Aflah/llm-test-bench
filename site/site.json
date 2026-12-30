@@ -4,6 +4,7 @@
   "url": "https://testbench.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/llm-test-bench",
   "hue": 35,
+  "theme": "light",
   "note": "This page shows saved runs. No model is called from it.",
   "packages": "web",
   "out": "web/public",
