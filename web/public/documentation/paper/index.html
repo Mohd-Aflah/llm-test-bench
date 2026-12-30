@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" style="--h:35">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | LLM Test Bench</title>
+<meta name="description" content="Better or just lucky? A paired test for choosing a small language model and a prompt.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://testbench.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | LLM Test Bench"><meta property="og:description" content="Better or just lucky? A paired test for choosing a small language model and a prompt."><meta property="og:image" content="https://testbench.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Test Bench</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Test Bench</a>
+  <nav aria-label="Main">
+    <div><p>Evaluation</p><a href="../../" data-for="results"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg> Results</a><a href="../../#cases" data-for="cases"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Cases</a><a href="../../#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare runs</a></div>
+    <div><p>Background</p><a href="../../#method" data-for="method"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg> Method</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-test-bench"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>This page shows saved runs. No model is called from it.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../suite/">Write a suite</a><a href="../results/">Results</a><a href="../comparing/">Comparing two runs</a><a href="../code/">Code and tests</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits and licence</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Better or just lucky? A paired test for choosing a small language model and a prompt.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Teams often pick a language model or a prompt after trying a few examples. With few examples the winner may be ahead by luck. This report describes a small test bench that gives every candidate the same tasks, marks each reply by fixed rules in ordinary code, and compares two candidates only on the tasks where they differ, with McNemar&#39;s exact test. It was used on three open models and two prompts with 40 office tasks. Qwen2.5 1.5B with a one-line prompt passed 34 of 40 (95% range 71 to 93%). The larger SmolLM2 1.7B passed 19 with the same prompt, and the difference is clear (p = 0.0003). A more detailed prompt made both Qwen models worse: the 1.5B model lost 11 tasks and gained none (p = 0.001). SmolLM2 did not change in total. The same tests also show that many gaps prove nothing: 21 against 19 passes gives p = 0.81. Forty short English tasks written by one person say little about other work. The contribution is the method and its honest reading, not a ranking of models.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Small open language models run on an ordinary computer and cost nothing per call. Which one should be used, and with which prompt? Public rankings answer this for general tests, not for the work at hand. The practical way is to write down one&#39;s own tasks and try them.</p>
+<p>Two mistakes are easy to make. The first is to mark replies by feeling, so the same reply can get a different mark on another day. The second is to trust a small gap. With 40 tasks, two equally good candidates will rarely have the same score.</p>
+<p>This report asks:</p>
+<ol>
+<li>Which of three small models does best on simple office tasks?</li>
+<li>Does a longer, more careful prompt help?</li>
+<li>Which of the gaps are larger than luck explains?</li>
+</ol>
+<p>All methods used are known. The project puts them into one tool that refuses unfair comparisons and says &quot;no clear difference&quot; when that is the result.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>HELM showed the value of testing many models under the same conditions and on more than one measure [1]. IFEval uses instructions that a program can check, such as a limit on words [2]. The rules here follow the same idea. Another way is to let a strong model judge the replies. Zheng et al. study this and describe its biases [3]. It was not used here, because the tasks have answers that code can check.</p>
+<p>McNemar described the test for two proportions measured on the same subjects [4]. Dietterich recommended it for comparing two classifiers that can be run only once [5], and Dror et al. discuss the choice of significance tests for language tasks [6]. Miller argues that evaluations of language models should report error bars and use paired differences [7].</p>
+<p>That small changes in a prompt can change results strongly is known from Sclar et al., who varied only the formatting [8].</p>
+
+<h2 id="data">Data</h2>
+<p>The suite <code>suites/office-tasks.yaml</code> holds 40 tasks in four groups of ten.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Example of what is asked</th></tr></thead><tbody><tr><td>Extract facts</td><td>Return the order number and city from a message as JSON</td></tr><tr><td>Sort messages</td><td>Choose one of billing, delivery, technical</td></tr><tr><td>Do sums</td><td>The price of a desk after a discount</td></tr><tr><td>Follow rules</td><td>At most 12 words, or say &quot;Not stated&quot; when a fact is missing</td></tr></tbody></table></div>
+<p>All tasks, names and messages were written for this project and are invented. They are in English. The file is under the MIT licence of the repository. There is no split into training and test parts, since nothing is trained. The tasks were not kept secret from the author, who also wrote the prompts.</p>
+<p>The two prompts are:</p>
+<ul>
+<li><strong>short:</strong> &quot;Do what the user asks.&quot;</li>
+<li><strong>detailed:</strong> five sentences. They ask for the answer only, for JSON with exactly the named fields, for one item from a list, and for the reply &quot;Not stated&quot; when the text does not contain the answer.</li>
+</ul>
+
+<h2 id="method">Method</h2>
+<p><strong>Marking.</strong> Each task has one or more rules, and a reply passes only if it meets all of them.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Passes when</th></tr></thead><tbody><tr><td><code>equals</code></td><td>The reply is this text. Capitals, outer quotes and a final full stop are ignored</td></tr><tr><td><code>contains</code>, <code>excludes</code></td><td>It has, or does not have, these words</td></tr><tr><td><code>matches</code></td><td>It fits a regular expression</td></tr><tr><td><code>number</code></td><td>The last number in the reply is the answer, so working may come before it</td></tr><tr><td><code>max_words</code></td><td>It is no longer than this</td></tr><tr><td><code>json_fields</code></td><td>It is a JSON object with these values. A code fence around it is allowed</td></tr></tbody></table></div>
+<p><strong>Range of a pass rate.</strong> The 95% Wilson range [9] for k passes in n tasks, with p = k / n and z = 1.96:</p>
+<pre><code>( p + z^2/(2n)  +-  z * sqrt( p(1-p)/n + z^2/(4n^2) ) ) / ( 1 + z^2/n )
+</code></pre>
+<p><strong>Comparing two runs.</strong> Let b be the number of tasks that only the first run passes, and c the number that only the second passes. If both were equally good, each such task would be a fair coin toss. With m = b + c,</p>
+<pre><code>p = min( 1, 2 * sum over k = 0 .. min(b, c) of C(m, k) / 2^m )
+</code></pre>
+<p>Below 0.05 the tool says &quot;better&quot; or &quot;worse&quot;, otherwise &quot;no clear difference&quot;. Tasks that both pass or both fail do not count.</p>
+<p><strong>Fingerprint.</strong> A hash over the tasks and rules is stored with each run. Runs with different fingerprints are not compared.</p>
+
+<h2 id="experiments">Experiments</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Setting</th></tr></thead><tbody><tr><td>Models</td><td>Qwen2.5 0.5B Instruct and 1.5B Instruct [10], SmolLM2 1.7B Instruct [11]</td></tr><tr><td>Software</td><td>Transformers [12] on PyTorch, 32-bit numbers, no graphics card</td></tr><tr><td>Choice of words</td><td>Always the likeliest token, no repetition penalty</td></tr><tr><td>Longest reply</td><td>400 tokens. No reply reached it</td></tr><tr><td>Computer</td><td>GitHub runner, one model per job</td></tr><tr><td>Date</td><td>29 December 2026</td></tr></tbody></table></div>
+<p>Three models with two prompts give six runs and 240 replies. No call failed. The two prompts also serve as each other&#39;s baseline: the short one is the simplest prompt that makes sense.</p>
+<p><strong>A correction before these runs.</strong> In the first run some right answers were marked wrong. One task did not say that the order number had to be a number, a length limit cut off longer working, and in one sum the last number in a right reply was not the answer. The wording of 11 tasks and the length limit were changed, and all models were run again on the new tasks. The first results are not used here.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>All six runs</strong></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Prompt</th><th>Passed</th><th>95% range</th><th>Middle time</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td>short</td><td>34 of 40</td><td>71 to 93%</td><td>2.7 s</td></tr><tr><td>Qwen2.5 1.5B</td><td>detailed</td><td>23 of 40</td><td>42 to 71%</td><td>2.0 s</td></tr><tr><td>Qwen2.5 0.5B</td><td>short</td><td>21 of 40</td><td>37 to 67%</td><td>0.7 s</td></tr><tr><td>SmolLM2 1.7B</td><td>short</td><td>19 of 40</td><td>33 to 63%</td><td>2.3 s</td></tr><tr><td>SmolLM2 1.7B</td><td>detailed</td><td>19 of 40</td><td>33 to 63%</td><td>2.1 s</td></tr><tr><td>Qwen2.5 0.5B</td><td>detailed</td><td>10 of 40</td><td>14 to 40%</td><td>1.2 s</td></tr></tbody></table></div>
+<p><strong>Passes by group, out of 10</strong></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Prompt</th><th>Extract</th><th>Sort</th><th>Sums</th><th>Rules</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td>short</td><td>9</td><td>8</td><td>8</td><td>9</td></tr><tr><td>Qwen2.5 1.5B</td><td>detailed</td><td>9</td><td>5</td><td>1</td><td>8</td></tr><tr><td>Qwen2.5 0.5B</td><td>short</td><td>7</td><td>5</td><td>2</td><td>7</td></tr><tr><td>Qwen2.5 0.5B</td><td>detailed</td><td>5</td><td>1</td><td>0</td><td>4</td></tr><tr><td>SmolLM2 1.7B</td><td>short</td><td>7</td><td>3</td><td>5</td><td>4</td></tr><tr><td>SmolLM2 1.7B</td><td>detailed</td><td>8</td><td>3</td><td>1</td><td>7</td></tr></tbody></table></div>
+<p><span class="" style="display:block"><img src="../img/results.png" alt="The six runs with their ranges, as the site shows them" loading="lazy"></span></p>
+<p><strong>Selected comparisons</strong></p>
+<div class="scroll"><table><thead><tr><th>First</th><th>Second</th><th>Only first passes</th><th>Only second passes</th><th>p</th></tr></thead><tbody><tr><td>Qwen 1.5B short</td><td>Qwen 1.5B detailed</td><td>11</td><td>0</td><td>0.001</td></tr><tr><td>Qwen 0.5B short</td><td>Qwen 0.5B detailed</td><td>14</td><td>3</td><td>0.013</td></tr><tr><td>SmolLM2 short</td><td>SmolLM2 detailed</td><td>5</td><td>5</td><td>1.0</td></tr><tr><td>Qwen 1.5B short</td><td>SmolLM2 short</td><td>16</td><td>1</td><td>0.0003</td></tr><tr><td>Qwen 1.5B short</td><td>Qwen 0.5B short</td><td>15</td><td>2</td><td>0.002</td></tr><tr><td>Qwen 0.5B short</td><td>SmolLM2 short</td><td>10</td><td>8</td><td>0.81</td></tr></tbody></table></div>
+<p>Six runs give 15 possible pairs. Eight have p below 0.05. With the strict Bonferroni limit of 0.05 / 15 = 0.0033, six remain. The effect of the prompt on the 0.5B model is not among them, while the effect on the 1.5B model is.</p>
+<p><strong>Where the detailed prompt fails.</strong> With it, the 1.5B model answered &quot;Not stated&quot; to six of the ten sums, although each task contains all the numbers. For three other sums it gave a wrong number. In total it wrote 263 tokens with the detailed prompt and 893 with the short one.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The detailed prompt was meant to help, and its instructions are sensible one by one. Two of them seem to have hurt. The permission to say &quot;Not stated&quot; was used for sums that could be solved. The order to give only the answer removed the working that the model wrote with the short prompt. The replies fit both explanations, but the parts of the prompt were not tested one at a time, so the shares are unknown.</p>
+<p>For SmolLM2 the total hid a change. It passed four fewer sums, but three more tasks on following rules and one more on extraction. A look at the groups is therefore worth more than the total, though ten tasks per group are too few for a test.</p>
+<p>The model with the most parameters did not win. This holds for these two families, this size and these tasks. It is no statement about the models in general, and both have newer versions or larger sisters.</p>
+<p>The practical lesson is about reading. A table with 21 against 19 passes looks like an order of merit, and the paired test says there is none. A release check that stops only on a clear loss will also miss small losses. With 40 tasks that cannot be avoided, only stated.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>40 tasks show only large differences. A gap of three or four tasks usually proves nothing.</li>
+<li>The tasks are short, in English, and written by the same person who wrote the prompts.</li>
+<li>Many pairs were compared. The main text says which results survive a strict correction.</li>
+<li>Tasks in one group resemble each other, while the test treats them as independent.</li>
+<li>Fixed rules cannot judge tone or good writing. They can also fail a reply that a person would accept: &quot;The price is not stated.&quot; failed, because the task asked for the exact words &quot;Not stated&quot;.</li>
+<li>Each model was run once per prompt with the likeliest words. How results vary with random choice was not measured.</li>
+<li>Times come from a shared computer without a graphics card, and each model ran in its own job, so they are rough.</li>
+<li>The connection to a Claude model is tested against a stand-in and has not been run with a real key.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>No personal data are used. A pass rate on this suite is not a sign that a model is safe or fit for customers. One task checks that a model does not follow an order hidden in a message, and one task cannot show resistance to such attacks.</p>
+<p>The server of the tool only reads results and has no login. It should not be put on a public address with private results.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With Python 3.11 or newer:</p>
+<pre><code>pip install -e .[local]
+bench run suites/office-tasks.yaml --model local:Qwen/Qwen2.5-1.5B-Instruct
+bench compare runs/office-tasks-qwen2.5-1.5b-instruct-detailed.json runs/office-tasks-qwen2.5-1.5b-instruct-short.json
+</code></pre>
+<p>Every reply, mark, reason and time is in the six files in <code>runs</code>. All tables here can be computed from them, and pairs not shown in the text can be compared the same way. The workflow <code>.github/workflows/measure.yml</code> runs all models again when the tasks change.</p>
+<p>Two things are not fixed. The packages have only lower limits (<code>torch&gt;=2.4</code>, <code>transformers&gt;=4.45</code>), and the exact revision of each model is not recorded. A later run may therefore differ in single replies.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>P. Liang, R. Bommasani, T. Lee, and others. Holistic Evaluation of Language Models. Transactions on Machine Learning Research, 2023. <a href="https://arxiv.org/abs/2211.09110">https://arxiv.org/abs/2211.09110</a></li>
+<li>J. Zhou, T. Lu, S. Mishra, S. Brahma, S. Basu, Y. Luan, D. Zhou, L. Hou. Instruction-Following Evaluation for Large Language Models. 2023. <a href="https://arxiv.org/abs/2311.07911">https://arxiv.org/abs/2311.07911</a></li>
+<li>L. Zheng, W.-L. Chiang, Y. Sheng, and others. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. 2023. <a href="https://arxiv.org/abs/2306.05685">https://arxiv.org/abs/2306.05685</a></li>
+<li>Q. McNemar. Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. Psychometrika 12(2), 153-157, 1947. <a href="https://doi.org/10.1007/BF02295996">https://doi.org/10.1007/BF02295996</a></li>
+<li>T. G. Dietterich. Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms. Neural Computation 10(7), 1895-1923, 1998. <a href="https://doi.org/10.1162/089976698300017197">https://doi.org/10.1162/089976698300017197</a></li>
+<li>R. Dror, G. Baumer, S. Shlomov, R. Reichart. The Hitchhiker&#39;s Guide to Testing Statistical Significance in Natural Language Processing. ACL 2018, 1383-1392. <a href="https://doi.org/10.18653/v1/P18-1128">https://doi.org/10.18653/v1/P18-1128</a></li>
+<li>E. Miller. Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. 2024. <a href="https://arxiv.org/abs/2411.00640">https://arxiv.org/abs/2411.00640</a></li>
+<li>M. Sclar, Y. Choi, Y. Tsvetkov, A. Suhr. Quantifying Language Models&#39; Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting. 2023. <a href="https://arxiv.org/abs/2310.11324">https://arxiv.org/abs/2310.11324</a></li>
+<li>E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158), 209-212, 1927. <a href="https://doi.org/10.1080/01621459.1927.10502953">https://doi.org/10.1080/01621459.1927.10502953</a></li>
+<li>A. Yang and others (Qwen team). Qwen2.5 Technical Report. 2024. <a href="https://arxiv.org/abs/2412.15115">https://arxiv.org/abs/2412.15115</a></li>
+<li>L. Ben Allal, A. Lozhkov, E. Bakouch, and others. SmolLM2: When Smol Goes Big. Data-Centric Training of a Small Language Model. 2025. <a href="https://arxiv.org/abs/2502.02737">https://arxiv.org/abs/2502.02737</a></li>
+<li>T. Wolf, L. Debut, V. Sanh, and others. HuggingFace&#39;s Transformers: State-of-the-art Natural Language Processing. 2019. <a href="https://arxiv.org/abs/1910.03771">https://arxiv.org/abs/1910.03771</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code and tests</a><a href="../limits/">Next: Limits and licence</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

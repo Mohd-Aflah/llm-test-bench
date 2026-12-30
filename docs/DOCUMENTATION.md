@@ -12,6 +12,7 @@
 | `bench/api.py` | Read-only web API |
 | `web/` | The React dashboard |
 | `site/` | The menu, the page settings and the builder of the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 
 ## Writing a suite
 

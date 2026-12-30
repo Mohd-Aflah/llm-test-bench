@@ -4,7 +4,7 @@ Which language model and prompt should you use? This gives each one the same 40 
 
 ![Three models and two prompts, with the likely range of each](docs/pictures/results.png)
 
-**Live:** https://testbench.aflah.xyz/ · **Documentation:** https://testbench.aflah.xyz/documentation/
+**Live:** https://testbench.aflah.xyz/ · **Documentation:** https://testbench.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | Every task and reply with its mark | Two runs compared, dark theme | Documentation in the site |
 |---|---|---|
@@ -106,6 +106,7 @@ GitHub runs the models again whenever the tasks change, and saves the results in
 | [Comparing two runs](https://testbench.aflah.xyz/documentation/comparing/) | How the tool tells a real difference from luck. |
 | [Code and tests](https://testbench.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
 | [Limits and licence](https://testbench.aflah.xyz/documentation/limits/) | What the results do not show, and whose work is used. |
+| [Research paper](https://testbench.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

@@ -26,6 +26,7 @@
     { "slug": "results", "title": "Results", "lead": "Three models and two prompts on 40 tasks, what the numbers mean, and one correction.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "A correction"]] },
     { "slug": "comparing", "title": "Comparing two runs", "lead": "How the tool tells a real difference from luck.", "parts": [["docs/DOCUMENTATION.md", "Why a paired test"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "Better or just lucky? A paired test for choosing a small language model and a prompt.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, and whose work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

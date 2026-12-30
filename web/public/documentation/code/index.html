@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../suite/">Write a suite</a><a href="../results/">Results</a><a href="../comparing/">Comparing two runs</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../suite/">Write a suite</a><a href="../results/">Results</a><a href="../comparing/">Comparing two runs</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits and licence</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to test it.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>suites/office-tasks.yaml</code></td><td>The 40 tasks, two prompts and the marking rules</td></tr><tr><td><code>bench/checks.py</code></td><td>The rules</td></tr><tr><td><code>bench/stats.py</code></td><td>Likely ranges and the luck test</td></tr><tr><td><code>bench/models.py</code></td><td>Local and Claude models</td></tr><tr><td><code>bench/runner.py</code></td><td>Runs a suite, sums it up and compares runs</td></tr><tr><td><code>bench/api.py</code></td><td>Read-only web API</td></tr><tr><td><code>web/</code></td><td>The React dashboard</td></tr><tr><td><code>site/</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>suites/office-tasks.yaml</code></td><td>The 40 tasks, two prompts and the marking rules</td></tr><tr><td><code>bench/checks.py</code></td><td>The rules</td></tr><tr><td><code>bench/stats.py</code></td><td>Likely ranges and the luck test</td></tr><tr><td><code>bench/models.py</code></td><td>Local and Claude models</td></tr><tr><td><code>bench/runner.py</code></td><td>Runs a suite, sums it up and compares runs</td></tr><tr><td><code>bench/api.py</code></td><td>Read-only web API</td></tr><tr><td><code>web/</code></td><td>The React dashboard</td></tr><tr><td><code>site/</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">pip install -e .[dev]
@@ -43,7 +43,7 @@ pytest
 cd web &amp;&amp; npm install &amp;&amp; npm test
 </code></pre>
 
-<p class="next"><a href="../comparing/">Back: Comparing two runs</a><a href="../limits/">Next: Limits and licence</a></p>
+<p class="next"><a href="../comparing/">Back: Comparing two runs</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>
