@@ -11,6 +11,7 @@
 | `bench/runner.py` | Runs a suite, sums it up and compares runs |
 | `bench/api.py` | Read-only web API |
 | `web/` | The React dashboard |
+| `site/` | The menu, the page settings and the builder of the documentation pages |
 
 ## Writing a suite
 

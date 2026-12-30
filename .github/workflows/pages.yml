@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**', 'runs/**', 'bench/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'runs/**', 'bench/**', 'site/**', 'docs/**', 'README.md', '.github/workflows/pages.yml']
   workflow_run:
     workflows: [Measure]
     types: [completed]

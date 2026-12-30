@@ -21,3 +21,6 @@ export function verdict(change: Comparison, before: Run, after: Run): string {
 /** Best pass rate first. */
 export const ranked = (runs: Run[]) =>
   [...runs].sort((a, b) => b.summary.passed - a.summary.passed || a.name.localeCompare(b.name));
+
+/** Two digits are enough, and a very small chance is never written as 0. */
+export const luck = (chance: number) => (chance < 0.0001 ? 'below 0.01%' : `${Number((chance * 100).toPrecision(2))}%`);

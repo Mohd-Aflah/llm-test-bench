@@ -1,0 +1,31 @@
+{
+  "name": "LLM Test Bench",
+  "description": "Gives language models and prompts the same 40 office tasks, marks every reply by fixed rules, and says whether a difference is real or could be luck.",
+  "url": "https://testbench.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/llm-test-bench",
+  "hue": 35,
+  "note": "This page shows saved runs. No model is called from it.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Evaluation",
+      "items": [
+        { "label": "Results", "icon": "measure", "view": "results" },
+        { "label": "Cases", "icon": "check", "view": "cases" },
+        { "label": "Compare runs", "icon": "compare", "view": "compare" }
+      ]
+    },
+    { "name": "Background", "items": [{ "label": "Method", "icon": "flask", "view": "method" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the test bench does and how a reply is marked.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Test open models on your own computer, or Claude through its API.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Safety"]] },
+    { "slug": "suite", "title": "Write a suite", "lead": "Put your own tasks, prompts and marking rules in one file.", "parts": [["docs/DOCUMENTATION.md", "Writing a suite"]] },
+    { "slug": "results", "title": "Results", "lead": "Three models and two prompts on 40 tasks, what the numbers mean, and one correction.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "A correction"]] },
+    { "slug": "comparing", "title": "Comparing two runs", "lead": "How the tool tells a real difference from luck.", "parts": [["docs/DOCUMENTATION.md", "Why a paired test"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, and whose work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

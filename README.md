@@ -2,9 +2,13 @@
 
 Which language model and prompt should you use? This gives each one the same 40 office tasks, marks every reply by fixed rules, and says whether the winner really is better or was just lucky.
 
-![LLM Test Bench screenshot](docs/screenshot.png)
+![Three models and two prompts, with the likely range of each](docs/pictures/results.png)
 
-**Live demo:** https://testbench.aflah.xyz/
+**Live:** https://testbench.aflah.xyz/ · **Documentation:** https://testbench.aflah.xyz/documentation/
+
+| Every task and reply with its mark | Two runs compared, dark theme | Documentation in the site |
+|---|---|---|
+| ![Every task and reply with its mark](docs/pictures/cases.png) | ![Two runs compared, dark theme](docs/pictures/compare-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -71,14 +75,14 @@ cd web && npm install && npm test
 
 ## How it works
 
+![Architecture of LLM Test Bench](docs/architecture.svg)
+
 1. A suite is a YAML file with prompts, tasks and the rules each reply must meet.
 2. Every model gets every task. Local models always pick the likeliest word, so a run can be repeated.
 3. Each reply is checked by rules such as exact text, the final number, JSON fields or a word limit.
 4. Two runs are compared on the tasks where they differ, with McNemar's exact test. Below a 5% chance of luck, the change is called better or worse. Otherwise it says there is no clear difference.
 
 GitHub runs the models again whenever the tasks change, and saves the results in `runs`.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -91,12 +95,26 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - Prices are typed into `bench/models.py` and can go out of date
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://testbench.aflah.xyz/documentation/overview/) | What the test bench does and how a reply is marked. |
+| [Run it](https://testbench.aflah.xyz/documentation/run/) | Test open models on your own computer, or Claude through its API. |
+| [Write a suite](https://testbench.aflah.xyz/documentation/suite/) | Put your own tasks, prompts and marking rules in one file. |
+| [Results](https://testbench.aflah.xyz/documentation/results/) | Three models and two prompts on 40 tasks, what the numbers mean, and one correction. |
+| [Comparing two runs](https://testbench.aflah.xyz/documentation/comparing/) | How the tool tells a real difference from luck. |
+| [Code and tests](https://testbench.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
+| [Limits and licence](https://testbench.aflah.xyz/documentation/limits/) | What the results do not show, and whose work is used. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by Alibaba Cloud, Apache 2.0
 - [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) by Hugging Face, Apache 2.0
 - [Transformers](https://github.com/huggingface/transformers), [PyTorch](https://pytorch.org), [FastAPI](https://fastapi.tiangolo.com) and [React](https://react.dev)
-- Typeface: Barlow Semi Condensed, SIL Open Font Licence
 - All tasks, names and messages are invented
 
 ## Support

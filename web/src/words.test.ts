@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Comparison, Run } from './types';
-import { cost, modelName, ranked, verdict } from './words';
+import { cost, luck, modelName, ranked, verdict } from './words';
 
 const run = (name: string, passed: number, price: number | null = 0, model = 'local:Qwen/Qwen2.5-0.5B') =>
   ({ name, model, prompt: 'short', summary: { passed, cost: price } }) as unknown as Run;
@@ -26,4 +26,12 @@ test('a small gap is never called a win', () => {
 
 test('runs are ordered by how many they got right', () => {
   expect(ranked([run('a', 3), run('b', 9), run('c', 5)]).map((r) => r.name)).toEqual(['b', 'c', 'a']);
+});
+
+test('a chance of luck is never rounded down to nothing', () => {
+  expect(luck(1)).toBe('100%');
+  expect(luck(0.7905)).toBe('79%');
+  expect(luck(0.0127)).toBe('1.3%');
+  expect(luck(0.0009765625)).toBe('0.098%');
+  expect(luck(0.000003)).toBe('below 0.01%');
 });

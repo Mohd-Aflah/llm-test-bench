@@ -1,252 +1,185 @@
-/* LLM Test Bench. Copyright (c) 2026 Mohammed Aflah. Styled after a machine-read exam answer sheet. */
-:root {
-  --paper: #fffdfd;
-  --form: #c2416c;
-  --tint: #fbe6ec;
-  --rule: #eebccb;
-  --pencil: #2f2c33;
-  --soft: #6b6170;
+/* What only this site needs. The frame, colours and controls are in public/kit/kit.css.
+   Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
+.prompt {
+  display: block;
+  font-weight: 400;
 }
-* {
-  box-sizing: border-box;
+.quality,
+.kinds {
+  min-width: 48rem;
 }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--pencil);
-  font:
-    1.0625rem/1.5 'Barlow Semi Condensed',
-    sans-serif;
+.quality th:first-child {
+  min-width: 11rem;
 }
-header,
-main,
-footer {
-  max-width: 74rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-header {
-  padding-top: 2.5rem;
-}
-h1 {
-  margin: 0;
-  color: var(--form);
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 1;
-}
-header p {
-  max-width: 42rem;
-  margin: 0.75rem 0 1.75rem;
-  font-size: 1.1875rem;
-}
-h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1.2;
-}
-h3 {
-  margin: 0 0 0.25rem;
-  color: var(--form);
-  font-size: 1rem;
-}
-section {
-  margin-bottom: 3rem;
-}
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
-  border: 2px solid var(--form);
-  margin-bottom: 0;
-}
-.block {
-  padding: 1rem 1.125rem;
-  outline: 1px solid var(--rule);
-}
-.block h2 {
-  margin-bottom: 0.5rem;
-  color: var(--form);
-  font-size: 1.125rem;
-}
-.row {
-  display: grid;
-  grid-template-columns: 1fr auto 2.75rem;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.125rem 0.375rem;
-}
-.row:nth-child(even) {
-  background: var(--tint);
-}
-.who {
-  overflow: hidden;
-  font-size: 0.9375rem;
-  text-overflow: ellipsis;
+.quality td {
   white-space: nowrap;
 }
-.who em {
-  color: var(--soft);
-  font-style: normal;
-}
-.bubbles {
+.scale {
   display: flex;
+  justify-content: space-between;
+  min-width: 13rem;
 }
-.bubbles button {
-  width: 1.5rem;
-  height: 1.625rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.bubbles button::before {
+.gauge {
+  position: relative;
   display: block;
-  width: 1.125rem;
-  height: 0.8125rem;
-  margin: auto;
-  border: 1.5px solid var(--form);
-  border-radius: 50%;
-  background: var(--paper);
+  height: 1.4rem;
+  min-width: 13rem;
+}
+.gauge::before {
   content: '';
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px solid var(--line);
 }
-.bubbles .filled::before {
-  border-color: var(--pencil);
-  background: var(--pencil);
+.gauge i {
+  position: absolute;
+  top: calc(50% - 2px);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bar-soft);
 }
-.bubbles button:hover::before {
-  box-shadow: 0 0 0 2px var(--rule);
+.gauge b {
+  position: absolute;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--brand);
 }
-.bubbles button[aria-pressed='true']::before {
-  box-shadow:
-    0 0 0 2px var(--paper),
-    0 0 0 4px var(--form);
+.bar {
+  display: block;
+  height: 5px;
+  margin-top: 0.3rem;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--sunken);
 }
-:focus-visible {
-  outline: 2px solid var(--pencil);
-  outline-offset: 2px;
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
 }
-.score {
-  font-weight: 600;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.answer {
-  padding: 1.125rem;
-  border: 2px solid var(--form);
-  border-top: 0;
-  background: var(--tint);
-}
-.answer h2 {
-  font-size: 1.125rem;
-}
-.exchange {
+.desk {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+.reply {
+  position: sticky;
+  top: 1.25rem;
+}
+.reply > .panel {
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+}
+.reply h3,
+.tasks {
+  margin-bottom: 0.35rem;
 }
 pre {
-  max-height: 12rem;
   margin: 0;
-  overflow: auto;
-  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border-radius: 6px;
+  background: var(--sunken);
+  font-family: var(--mono);
+  font-size: 0.875rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.answer > p {
-  margin: 1rem 0 0;
-  font-weight: 600;
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
 }
-.fail {
-  color: #a1224c;
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.875rem;
+  max-width: 48rem;
 }
-.picks {
+.legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none;
 }
-.picks label {
+.legend li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  max-width: 100%;
+  gap: 0.4rem;
 }
-select {
-  min-width: 0;
-  max-width: 100%;
-  padding: 0.5rem;
-  border: 1.5px solid var(--form);
-  background: var(--paper);
-  color: inherit;
-  font: inherit;
+.icon {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.verdict {
-  max-width: 46rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+.icon.pass {
+  stroke: var(--good);
 }
-dl {
+.icon.fail {
+  stroke: var(--bad);
+}
+.marks th,
+.marks td {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  vertical-align: middle;
+}
+.marks thead th {
+  vertical-align: bottom;
+  min-width: 4.75rem;
+  font-size: 0.8125rem;
+}
+.marks tbody th {
+  min-width: 10rem;
+}
+main .marks button {
+  min-height: 0;
+  padding: 0.4rem 0.9rem;
+  border-color: transparent;
+}
+main .marks .pass {
+  background: var(--good-wash);
+}
+main .marks .fail {
+  background: var(--bad-wash);
+}
+main .marks button[aria-pressed='true'] {
+  outline: 3px solid var(--brand);
+  outline-offset: 1px;
+}
+main .marks button:hover {
+  border-color: var(--strong-line);
+}
+.tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.pairs {
+  min-width: 56rem;
+}
+.steps {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.375rem 1.25rem;
-  margin: 0;
+  gap: 0.6rem;
+  padding-left: 1.35rem;
+  max-width: 60rem;
 }
-dt {
-  color: var(--soft);
-}
-dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.scroll {
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  white-space: nowrap;
-}
-th,
-td {
-  padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-variant-numeric: tabular-nums;
-  text-align: left;
-}
-thead th {
-  color: var(--soft);
-  font-weight: 400;
-}
-.note {
-  max-width: 46rem;
-  color: var(--soft);
-}
-.notice {
-  max-width: 40rem;
-  margin: 20vh auto;
-  padding: 0 1.5rem;
-  font-size: 1.25rem;
-}
-footer {
-  padding-block: 1.5rem 2.5rem;
-  color: var(--soft);
-}
-a {
-  color: var(--form);
-}
-footer a {
-  margin-right: 0.75rem;
-}
-@media (max-width: 40rem) {
-  .row {
-    grid-template-columns: 1fr auto;
-    padding-block: 0.375rem;
+@media (max-width: 75rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .bubbles {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .reply {
+    position: static;
+    order: -1;
+    scroll-margin-top: 4.5rem;
   }
-  .bubbles button {
-    flex: 1;
-    max-width: 2.5rem;
-    height: 2rem;
+  .reply > .panel {
+    max-height: none;
   }
 }

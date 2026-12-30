@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" style="--h:35">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run it | LLM Test Bench</title>
+<meta name="description" content="Test open models on your own computer, or Claude through its API.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://testbench.aflah.xyz/documentation/run/">
+<meta property="og:title" content="Run it | LLM Test Bench"><meta property="og:description" content="Test open models on your own computer, or Claude through its API."><meta property="og:image" content="https://testbench.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Test Bench</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Test Bench</a>
+  <nav aria-label="Main">
+    <div><p>Evaluation</p><a href="../../" data-for="results"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg> Results</a><a href="../../#cases" data-for="cases"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Cases</a><a href="../../#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare runs</a></div>
+    <div><p>Background</p><a href="../../#method" data-for="method"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg> Method</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-test-bench"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>This page shows saved runs. No model is called from it.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/" aria-current="page">Run it</a><a href="../suite/">Write a suite</a><a href="../results/">Results</a><a href="../comparing/">Comparing two runs</a><a href="../code/">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<article class="prose">
+<h1>Run it</h1>
+<p class="lead">Test open models on your own computer, or Claude through its API.</p>
+<p>The <a href="https://testbench.aflah.xyz/">live demo</a> shows the saved results.</p>
+<p>To test models yourself, you need Python 3.11 or newer:</p>
+<pre><code class="language-bash">pip install -e .[local]
+bench run suites/office-tasks.yaml --model local:Qwen/Qwen2.5-0.5B-Instruct
+bench compare runs/office-tasks-qwen2.5-0.5b-instruct-short.json runs/office-tasks-qwen2.5-0.5b-instruct-detailed.json
+</code></pre>
+<p>To test a Claude model, which costs money:</p>
+<pre><code class="language-bash">pip install -e .[claude]
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+bench run suites/office-tasks.yaml --model claude:claude-opus-5-6
+</code></pre>
+<p>To open the dashboard on your own results, you also need Node.js 20 or newer:</p>
+<pre><code class="language-bash">cd web &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..
+bench serve
+</code></pre>
+<p>Then open <a href="http://localhost:8000">http://localhost:8000</a>.</p>
+
+<h2 id="safety">Safety</h2>
+<p>The server only reads results and listens on your own computer. It has no login, so do not put it on a public address with private results.</p>
+
+<p class="next"><a href="../overview/">Back: Overview</a><a href="../suite/">Next: Write a suite</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

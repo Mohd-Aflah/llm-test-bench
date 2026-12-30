@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+// LLM Test Bench. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+import { type ReactNode, useEffect, useState } from 'react';
+import { Cases, type Choice } from './Cases';
 import { Compare } from './Compare';
-import { Sheet, type Mark } from './Sheet';
-import type { Report } from './types';
-import { cost, percent, ranked, runName } from './words';
+import { Head } from './Head';
+import { Method } from './Method';
+import { Results } from './Results';
+import type { Report, Run } from './types';
+import { ranked } from './words';
 
 /** A published copy has no server, so it reads the file that was exported when it was built. */
 const source = import.meta.env.VITE_PUBLISHED ? './report.json' : './api/report';
@@ -17,94 +21,62 @@ async function getReport(): Promise<Report> {
 export function App() {
   const [report, setReport] = useState<Report>();
   const [problem, setProblem] = useState('');
-  const [mark, setMark] = useState<Mark>();
+  const [choice, setChoice] = useState<Choice>();
 
   useEffect(() => {
     getReport().then(setReport, (error: Error) => setProblem(error.message));
   }, []);
 
-  if (problem) return <p className="notice">{problem}</p>;
-  if (!report) return <p className="notice">Loading results</p>;
-  if (!report.runs.length) return <p className="notice">No runs yet. Run a suite, then reload this page.</p>;
+  const runs = ranked(report?.runs ?? []);
+  const whenReady = (content: (report: Report, runs: Run[]) => ReactNode) => {
+    if (report && runs.length) return content(report, runs);
+    return (
+      <p className={problem ? 'note bad' : 'note'} role="status">
+        {problem || (report ? 'No runs yet. Run a suite, then reload this page.' : 'Loading the results')}
+      </p>
+    );
+  };
 
-  const runs = ranked(report.runs);
-  const best = runs[0];
-  const answer = mark?.answer ?? best.results.find((r) => !r.passed) ?? best.results[0];
-  const run = mark?.run ?? best;
+  const open = (next: Choice) => {
+    setChoice(next);
+    location.hash = 'cases';
+  };
 
   return (
     <>
-      <header>
-        <h1>LLM Test Bench</h1>
-        <p>
-          The same {best.summary.total} office tasks, given to each model and prompt, then marked by fixed rules. A
-          filled bubble is a pass.
-        </p>
-      </header>
-      <main>
-        <Sheet runs={runs} chosen={{ run, answer }} choose={setMark} />
-
-        <section className="answer" aria-live="polite">
-          <h2>{runName(run)}</h2>
-          <div className="exchange">
-            <div>
-              <h3>Task</h3>
-              <pre>{answer.input}</pre>
-            </div>
-            <div>
-              <h3>Reply</h3>
-              <pre>{answer.reply || 'No reply'}</pre>
-            </div>
-          </div>
-          <p className={answer.passed ? 'pass' : 'fail'}>
-            {answer.passed ? 'Passed' : `Failed: ${answer.problems.join('; ')}`}
-          </p>
-        </section>
-
-        <Compare report={report} runs={runs} />
-
-        <section>
-          <h2>Quality, speed and cost</h2>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Model and prompt</th>
-                  <th>Passed</th>
-                  <th>Likely range</th>
-                  <th>Typical time</th>
-                  <th>Slow time</th>
-                  <th>Cost of the test</th>
-                </tr>
-              </thead>
-              <tbody>
-                {runs.map((r) => (
-                  <tr key={r.name}>
-                    <th scope="row">{runName(r)}</th>
-                    <td>
-                      {r.summary.passed} of {r.summary.total}
-                    </td>
-                    <td>
-                      {percent(r.summary.range[0])} to {percent(r.summary.range[1])}
-                    </td>
-                    <td>{r.summary.seconds_middle.toFixed(1)} s</td>
-                    <td>{r.summary.seconds_slow.toFixed(1)} s</td>
-                    <td>{cost(r)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="note">
-            The likely range is where the pass rate would usually fall on similar tasks. Slow time means 95% of replies
-            were faster. Times depend on the computer.
-          </p>
-        </section>
-      </main>
-      <footer>
-        © 2026 Mohammed Aflah. <a href="mailto:support@aflah.xyz">support@aflah.xyz</a>{' '}
-        <a href="https://github.com/Mohd-Aflah/llm-test-bench">Code and method</a>
-      </footer>
+      <section data-view="results">
+        <Head title="Results">
+          Each model and prompt gets the same office tasks. Fixed rules mark every reply, so the same reply always gets
+          the same mark.
+        </Head>
+        {whenReady((report, runs) => (
+          <Results runs={runs} />
+        ))}
+      </section>
+      <section data-view="cases">
+        <Head title="Cases">
+          Every task, every reply and the reason for each failure. Choose a mark in the table to read the reply behind
+          it.
+        </Head>
+        {whenReady((report, runs) => (
+          <Cases runs={runs} choice={choice} choose={setChoice} />
+        ))}
+      </section>
+      <section data-view="compare">
+        <Head title="Compare runs">
+          Two runs are compared on the tasks where they differ. The test then says whether the difference is real or
+          could easily be luck.
+        </Head>
+        {whenReady((report, runs) => (
+          <Compare report={report} runs={runs} open={open} />
+        ))}
+      </section>
+      <section data-view="method">
+        <Head title="Method">How a run is made, how a reply is marked, and which prompts were tested.</Head>
+        {whenReady((report, runs) => (
+          <Method runs={runs} />
+        ))}
+      </section>
     </>
   );
 }
