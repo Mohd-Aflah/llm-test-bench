@@ -28,6 +28,18 @@ test('runs are ordered by how many they got right', () => {
   expect(ranked([run('a', 3), run('b', 9), run('c', 5)]).map((r) => r.name)).toEqual(['b', 'c', 'a']);
 });
 
+test('a clear change names both runs and both counts', () => {
+  const said = verdict(change(1, 12, 'worse'), run('a', 12), run('b', 1, 0, 'claude:claude-opus-5-6'));
+  expect(said).toBe(
+    'claude-opus-5-6, short prompt is worse than Qwen2.5-0.5B, short prompt. ' +
+      'It got 1 more right and 12 more wrong. Luck alone would rarely do that.',
+  );
+});
+
+test('runs with the same number right keep a fixed order, by name', () => {
+  expect(ranked([run('c', 5), run('a', 5), run('b', 9)]).map((r) => r.name)).toEqual(['b', 'a', 'c']);
+});
+
 test('a chance of luck is never rounded down to nothing', () => {
   expect(luck(1)).toBe('100%');
   expect(luck(0.7905)).toBe('79%');
