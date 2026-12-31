@@ -20,6 +20,11 @@ def describe(run: dict) -> str:
     )
 
 
+def chance(luck: float) -> str:
+    """Two digits are enough, and a very small chance is never written as 0."""
+    return "below 0.01%" if luck < 0.0001 else f"{float(f'{luck * 100:.2g}'):g}%"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bench", description="Compare language models and prompts.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -62,9 +67,8 @@ def main(argv: list[str] | None = None) -> int:
             print(describe(before), describe(after), sep="\n")
             print(f"Fixed: {', '.join(change['fixed']) or 'none'}")
             print(f"Broken: {', '.join(change['broken']) or 'none'}")
-            print(
-                f"Verdict: {change['verdict']} (luck alone would do this {change['chance_of_luck']:.0%} of the time)"
-            )
+            luck = chance(change["chance_of_luck"])
+            print(f"Verdict: {change['verdict']} (luck alone would do this {luck} of the time)")
             return int(args.fail_if_worse and change["verdict"] == "worse")
         elif args.command == "export":
             from .api import report

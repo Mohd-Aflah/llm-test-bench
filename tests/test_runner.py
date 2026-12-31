@@ -159,6 +159,25 @@ def test_the_command_line_explains_mistakes_and_exits_with_two(bench, tmp_path, 
     assert "cannot be compared" in capsys.readouterr().err
 
 
+def test_the_command_line_never_writes_a_small_chance_as_nothing(tmp_path, capsys):
+    """Eleven tasks gained and none lost: luck would do that about 1 time in 1,000, not never."""
+    before = save(run(marks([False] * 11), prompt="detailed"), tmp_path)
+    after = save(run(marks([True] * 11)), tmp_path)
+    assert cli.main(["compare", str(before), str(after)]) == 0
+    said = capsys.readouterr().out
+    assert "Verdict: better (luck alone would do this 0.098% of the time)" in said
+    assert "0/11 passed (likely 0% to 26%)" in said
+    assert "11/11 passed (likely 74% to 100%)" in said
+
+
+@pytest.mark.parametrize(
+    ("luck", "words"),
+    [(1, "100%"), (0.8145, "81%"), (0.0127, "1.3%"), (2 / 2**11, "0.098%"), (2 / 2**20, "below 0.01%")],
+)
+def test_a_chance_is_written_with_two_digits(luck, words):
+    assert cli.chance(luck) == words
+
+
 def test_the_page_refuses_to_compare_runs_of_different_tasks(tmp_path, monkeypatch):
     monkeypatch.setattr(api, "RUNS", tmp_path)
     save(run(marks([True]), fingerprint="one"), tmp_path)
