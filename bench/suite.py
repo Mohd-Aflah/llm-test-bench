@@ -41,7 +41,14 @@ class Suite:
             if not isinstance(data, dict) or not data.get(key):
                 raise SuiteError(f"{path} needs '{key}'")
 
-        cases = [Case(**case) for case in data["cases"]]
+        cases = []
+        for number, case in enumerate(data["cases"], 1):
+            try:
+                cases.append(Case(**case))
+            except TypeError as error:
+                raise SuiteError(
+                    f"Case {number} in {path} needs id, input and check, and may have group, but nothing else"
+                ) from error
         ids = [c.id for c in cases]
         if repeated := {i for i in ids if ids.count(i) > 1}:
             raise SuiteError(f"These case ids are used twice: {', '.join(sorted(repeated))}")
