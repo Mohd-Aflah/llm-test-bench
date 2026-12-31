@@ -11,7 +11,8 @@ def likely_range(passed: int, total: int, z: float = 1.96) -> tuple[float, float
     scale = 1 + z * z / total
     middle = p + z * z / (2 * total)
     spread = z * sqrt(p * (1 - p) / total + z * z / (4 * total * total))
-    return (middle - spread) / scale, (middle + spread) / scale
+    # Rounding could otherwise leave the ends a hair outside 0 to 1, and 0 of 40 would print as -0%.
+    return max(0.0, (middle - spread) / scale), min(1.0, (middle + spread) / scale)
 
 
 def chance_of_luck(fixed: int, broken: int) -> float:
